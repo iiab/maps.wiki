@@ -16,10 +16,10 @@
 4. A bounding box can be selected by navigating to https://www.openstreetmap.org/export.  But Far Easier: use https://boundingbox.klokantech.com to generate the 4 latitude/longitude numbers you need (in a CSV, separated by commas) by changing the "Drag & Drop" drop-down from "MARC" to "CSV RAW" (then you can cut & paste those 4 values directly!)
 5. Install the nodejs packages via https://www.npmjs.com/package/@mapbox/tilelive and https://www.npmjs.com/package/node-mbtiles.  Then run:
    ```
-   npm i @mapbox/tilelive
-   npm i node-mbtiles
    cd /opt/iiab/extracts
    npm install
+   npm i -g @mapbox/tilelive
+   npm i -g @mapbox/node-mbtiles
    ```
 6. Download the vector tiles for the whole planet (e.g. 2020-10-planet-14.mbtiles) typically keeping everything in `/opt/iiab/extracts/data` while working through all steps below.  This will be the source for the regional extracts you are going to generate.
    ```
