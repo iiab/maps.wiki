@@ -16,8 +16,14 @@ https://archive.org/download/osm-vector-mbtiles.
 9. Create a new comma separated value spec file that is used by the create-extract utility, by running "[mkcsv.py](https://github.com/iiab/maptools/blob/main/mkcsv.py) > /opt/iiab/extracts/data/iiab.csv", which in turn becomes input for [create-extracts.sh](https://github.com/georgejhunt/extracts/blob/master/create-extracts.sh), which in turn runs [create_extracts.py](https://github.com/georgejhunt/extracts/blob/master/create_extracts.py), which repeatedly calls tilelive-copy to create the individual regional subset files.
     * The format of iiab.csv can be understood by looking at legacy file [extracts.csv](https://github.com/georgejhunt/extracts/blob/master/extracts.csv) -- of course we generally don't put anything in the "country" and "city" fields when generating larger extracts.
     * All programs direct their output to stdout, as you can see with mkcsv.py above, to keep you involved in naming your own output files.  **(QUESTION: does the next program down-the-line / down-the-chain sometimes need its input filename specified?)**
-10. The overall chain is: determine bounding box -> map-catalog.json -> iiab.csv -> create-extracts.sh -> create_extracts.py (invokes tilelive-copy, this is the slowest step w/ Node.js etc, can take overnight!) -> desired regional extract .mbtiles file(s).  **QUESTION: is it ~3 programs that need their stdout redirected to a file at the command-line?  e.g. Is the following 3-program recipe and syntax representative?**
-    * **mkcsv.py > iiab.csv**
-    * **create-extracts.sh > haiti.txt**
-    * **create_extracts.py haiti.txt > osm_haiti_z11-z14_2020.mbtiles**
+10. The overall chain is: determine bounding box -> map-catalog.json -> iiab.csv -> create-extracts.sh -> create_extracts.py (invokes tilelive-copy, this is the slowest step w/ Node.js etc, can take overnight!) -> desired regional extract .mbtiles file(s).    
 11. George has a program that helps auto-generate some of the ~20 fields needed in map-catalog.json so that can be publicly published etc (future work, alongside the explanations at https://github.com/iiab/maps/wiki/Map-Catalog-Format-and-Definitions !)
+12. The programs in the maptools repo, mostly take input from the current directory, and write to stdout (the screen). Typical use:
+```
+cd /opt/iiab/extracts/data
+wget http://d.iiab.io/content/OSM/vector-tiles/map-catalog.json 
+../../maptools/mkcsv.py  (writes csv for inspection to screen)
+../../maptools/mkcsv.py > iiab.csv  (creates input file for ./create-extract.sh to use)
+```
+The ../../maptools/make_bboxes.py, and ../../check_catalog..py can safely be executed to inspect their respective outputs. The check_catalog.py now updates the values of some fields, and can be modified to make any changes to the map-catalog.json that may be desired.
+1. The create-extracts.sh and create_extracts.py programs will need to be modified to specify inputs and outputs.
