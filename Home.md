@@ -13,7 +13,7 @@
     git clone https://github.com/iiab/maptools
     git clone https://github.com/georgejhunt/extracts -b iiab    # Or, follow up with "git checkout -b iiab"
     ```
-4. A bounding box can be selected by navigating to https://www.openstreetmap.org/export.  But Far Easier: use https://boundingbox.klokantech.com to generate the 4 latitude/longitude numbers you need (West,South,East,North) as a CSV, i.e. comma-separated values &mdash; by changing the "Drag & Drop" drop-down from "MARC" to "CSV RAW" (so you can cut & paste those 4 values, for Step 8. below).
+4. A bounding box can be selected by navigating to https://www.openstreetmap.org/export.  But Far Easier: use https://boundingbox.klokantech.com to generate the 4 latitude/longitude numbers you need {West,South,East,North} a.k.a. {W,S,E,N} as a CSV, i.e. comma-separated values &mdash; by changing the "Drag & Drop" drop-down from "MARC" to "CSV RAW" (so you can cut & paste those 4 values, for Step 8. below).
 5. Install the Node.js packages (https://www.npmjs.com/package/@mapbox/tilelive and https://www.npmjs.com/package/node-mbtiles) as follows:
    ```
    cd /opt/iiab/extracts
@@ -40,7 +40,7 @@
     ../../maptools/mkcsv.py > iiab.csv    # Creates input file for ../create-extracts.sh
     ```
     * This will be the input for [create-extracts.sh](https://github.com/georgejhunt/extracts/blob/iiab/create-extracts.sh), which in turn runs [create_extracts.py](https://github.com/georgejhunt/extracts/blob/iiab/create_extracts.py), which repeatedly calls tilelive-copy to create the individual regional subset files.  (This will be the slowest step, as Node.js etc can take overnight!)
-    * The format of iiab.csv can be understood by looking at legacy file [extracts.csv](https://github.com/georgejhunt/extracts/blob/master/extracts.csv) &mdash; of course we generally don't put anything in the "country" and "city" fields when generating larger extracts.
+    * The format of iiab.csv can be understood by looking at legacy file [extracts.csv](https://github.com/georgejhunt/extracts/blob/iiab/extracts.csv) &mdash; of course we generally don't put anything in the "country" and "city" fields when generating larger extracts.
 10. REVIEW:
     * The overall tool chain / data flowchart is: determine {W,S,E,N} bounding box -nano-> map-catalog.json -mkcsv.py-> iiab.csv -create-extracts.sh-> desired regional extract .mbtiles file(s) !
     * The programs in the maptools repo (mostly) take input from the current directory, and write to stdout (the screen) as you can see with mkcsv.py above.  This allows quick viewing of sample output, and keeps you involved in naming your own output files.
