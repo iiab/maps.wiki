@@ -7,7 +7,7 @@
 https://archive.org/download/osm-vector-mbtiles.
 3. Clone http://github.com/iiab/maps, https://github.com/iiab/maptools, and https://github.com/georgejhunt/extracts into /opt/iiab/.  Check out the iiab branch in the extracts repo "git checkout -b iiab".
 4. A bounding box can be selected by navigating to https://www.openstreetmap.org/export. No actually, the csv at https://boundingbox.klokantech.com/cmight be more useful (change the "Drag & Drop" drop-down from "MARC" to "CSV RAW") because you can cut and paste the values without human intervention.
-5. Install the nodejs packages via https://www.npmjs.com/package/@mapbox/tilelive and https://www.npmjs.com/package/node-mbtiles.
+5. Install the nodejs packages via https://www.npmjs.com/package/@mapbox/tilelive and https://www.npmjs.com/package/node-mbtiles.  Then run:
    * cd /opt/iiab/extracts
    * npm install
 6. Download the vector tiles for the whole planet (e.g. 2020-10-planet-14.mbtiles) typically keeping everything in /opt/iiab/extracts/data while working through all steps below.  This will be the source for the regional extracts you are going to generate.
