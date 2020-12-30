@@ -44,7 +44,7 @@
 10. REVIEW:
     * The overall chain is: determine {W,S,E,N} bounding box -nano-> map-catalog.json -mkcsv.py-> iiab.csv -create-extracts.sh-> desired regional extract .mbtiles file(s) !
     * The programs in the maptools repo (mostly) take input from the current directory, and write to stdout (the screen) as you can see with mkcsv.py above.  This allows quick viewing of sample output, and keeps you involved in naming your own output files.
-11. Modify create-extracts.sh and create_extracts.py to specify input and output filenames (e.g. osm_haiti_z11-z14_2020.mbtiles).  Once everything looks good, launch create-extracts.sh which could take overnight:
+11. Modify create-extracts.sh and create_extracts.py to specify input and output filenames (e.g. osm_haiti_z11-z14_2020.mbtiles).  Once everything looks good, launch create-extracts.sh: (which could take overnight!)
     ```
     ../create-extracts.sh
     ```
