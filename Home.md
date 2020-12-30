@@ -11,7 +11,7 @@ https://archive.org/download/osm-vector-mbtiles.
    * cd /opt/iiab/extracts
    * npm install
 6. Download the vector tiles for the whole planet (e.g. 2020-10-planet-14.mbtiles) typically keeping everything in `/opt/iiab/extracts/data` while working through all steps below.  This will be the source for the regional extracts you are going to generate.
-7. Download the current map-catalog.json: http://d.iiab.io/content/OSM/vector-tiles/map-catalog.json i.e. unleashkids.org:/var/www/d.iiab.io/content/OSM/vector-tiles/map-catalog.json.
+7. Download the current map-catalog.json: http://d.iiab.io/content/OSM/vector-tiles/map-catalog.json <!--i.e. unleashkids.org:/var/www/d.iiab.io/content/OSM/vector-tiles/map-catalog.json.-->
 8. Edit your interim/local copy of map-catalog.json to reflect the new region(s), added or modified, that you will be extracting.
 9. Create a new comma separated value spec file that is used by the create-extract utility.  Run "[mkcsv.py](https://github.com/iiab/maptools/blob/main/mkcsv.py) > /opt/iiab/extracts/data/iiab.csv", which in turn becomes input for [create-extracts.sh](https://github.com/georgejhunt/extracts/blob/master/create-extracts.sh), which in turn runs [create_extracts.py](https://github.com/georgejhunt/extracts/blob/master/create_extracts.py) which repeatedly calls tilelive-copy to create the individual regional subset files.
 10. The chain is: determine bounding box -> map-catalog.json -> iiab.csv -> create-extracts.sh -> create_extracts.py (invokes tilelive-copy, this is the slowest step w/ nodejs etc!) -> desired regional extract .mbtiles file(s)
