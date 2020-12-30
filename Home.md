@@ -41,7 +41,7 @@
     * This will be the input for [create-extracts.sh](https://github.com/georgejhunt/extracts/blob/iiab/create-extracts.sh), which in turn runs [create_extracts.py](https://github.com/georgejhunt/extracts/blob/iiab/create_extracts.py), which repeatedly calls tilelive-copy to create the individual regional subset files.  (This will be the slowest step, as Node.js etc can take overnight!)
     * The format of iiab.csv can be understood by looking at legacy file [extracts.csv](https://github.com/georgejhunt/extracts/blob/master/extracts.csv) &mdash; of course we generally don't put anything in the "country" and "city" fields when generating larger extracts.
     * All programs direct their output to stdout, as you can see with mkcsv.py above, to keep you involved in naming your own output files.  **(QUESTION: does the next program down-the-line / down-the-chain sometimes need its input filename specified?)**
-10. REVIEW: The overall chain is: determine {W,S,E,N} bounding box -nano-> map-catalog.json -mkcsv.py-> iiab.csv -create-extracts.sh-> desired regional extract .mbtiles file(s).
+10. REVIEW: The overall chain is: determine {W,S,E,N} bounding box -nano-> map-catalog.json -mkcsv.py-> iiab.csv -create-extracts.sh-> desired regional extract .mbtiles file(s) !
 11. George has a program that helps auto-generate some of the ~20 fields needed in map-catalog.json so that can be publicly published etc (future work, alongside the explanations at https://github.com/iiab/maps/wiki/Map-Catalog-Format-and-Definitions !)
 12. The programs in the maptools repo, mostly take input from the current directory, and write to stdout (the screen).  Typical use:
     ```
