@@ -29,7 +29,7 @@
    ```
 7. Download the current map-catalog.json: http://d.iiab.io/content/OSM/vector-tiles/map-catalog.json <!--i.e. unleashkids.org:/var/www/d.iiab.io/content/OSM/vector-tiles/map-catalog.json.-->
 8. Edit your interim/local copy of map-catalog.json to reflect the new region(s), added or modified, that you will be extracting.
-9. Create a new comma separated value spec file that is used by the create-extract utility, by running "[mkcsv.py](https://github.com/iiab/maptools/blob/main/mkcsv.py) > /opt/iiab/extracts/data/iiab.csv", which in turn becomes input for [create-extracts.sh](https://github.com/georgejhunt/extracts/blob/master/create-extracts.sh), which in turn runs [create_extracts.py](https://github.com/georgejhunt/extracts/blob/master/create_extracts.py), which repeatedly calls tilelive-copy to create the individual regional subset files.
+9. Create a new comma separated value spec file that is used by the create-extract utility, by running "[mkcsv.py](https://github.com/iiab/maptools/blob/main/mkcsv.py) > /opt/iiab/extracts/data/iiab.csv", which in turn becomes input for [create-extracts.sh](https://github.com/georgejhunt/extracts/blob/iiab/create-extracts.sh), which in turn runs [create_extracts.py](https://github.com/georgejhunt/extracts/blob/iiab/create_extracts.py), which repeatedly calls tilelive-copy to create the individual regional subset files.
     * The format of iiab.csv can be understood by looking at legacy file [extracts.csv](https://github.com/georgejhunt/extracts/blob/master/extracts.csv) &mdash; of course we generally don't put anything in the "country" and "city" fields when generating larger extracts.
     * All programs direct their output to stdout, as you can see with mkcsv.py above, to keep you involved in naming your own output files.  **(QUESTION: does the next program down-the-line / down-the-chain sometimes need its input filename specified?)**
 10. The overall chain is: determine bounding box -> map-catalog.json -> iiab.csv -> create-extracts.sh -> create_extracts.py (invokes tilelive-copy, this is the slowest step w/ Node.js etc, can take overnight!) -> desired regional extract .mbtiles file(s).    
@@ -43,3 +43,4 @@
     ```
     The ../../maptools/make_bboxes.py, and ../../check_catalog.py can safely be executed to inspect their respective outputs. The check_catalog.py now updates the values of some fields, and can be modified to make any changes to the map-catalog.json that may be desired.
 13. The create-extracts.sh and create_extracts.py programs will need to be modified to specify inputs and outputs.
+14. Publish/Upload all the resulting files (each .mbtiles, map-catalog.json, and others?!)
