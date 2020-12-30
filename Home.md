@@ -18,7 +18,7 @@
    ```
    cd /opt/iiab/extracts
    npm install
-   # Line below no longer be nec, as /opt/iiab/extracts/packages.json (with above "npm install") takes care of this!?
+   # Line below not nec, as /opt/iiab/extracts/packages.json (with above "npm install") takes care of this!?
    # npm i -g @mapbox/tilelive @mapbox/mbtiles
    ```
 6. Download the (giant) aforementioned OSM vector tiles file, for the whole planet: (this will be the source data, for every .mbtiles region you extract)
