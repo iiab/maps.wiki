@@ -2,7 +2,7 @@
 
 (For a General description see https://openmaptiles.org/docs/generate/create-custom-extract/)
 
-1. Start with a Ubuntu 20.04 vbox instance that has at least 400GB on the virtual hard drive.
+1. Start with Ubuntu 20.04.1+ and 400+ GB of HDD **(how much RAM is recommended?)**
 2. Try to find a more recent vector rendition of the planet.  For example, as of 2020-11-19, there is a new 83.4GB version you can download from  https://archive.org/download/osm-vector-mbtiles, e.g.
     ```
     wget https://archive.org/download/osm-vector-mbtiles/2020-10-planet-14.mbtiles
