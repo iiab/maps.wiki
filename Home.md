@@ -1,9 +1,9 @@
 ## Recipe for Generating Map Regions
 ( For a General description see https://openmaptiles.org/docs/generate/create-custom-extract/)
 1. Start with a Ubuntu 20.04 vbox instance that has at least 400GB on the virtual hard drive.
-2. Try to find a more recent vector rendition of the planet. I just noticed that there is a new updated 2020-10 version of the planet at 
+2. Try to find a more recent vector rendition of the planet.  I just noticed that there is a new updated 2020-10 version of the planet at 
 https://archive.org/download/osm-vector-mbtiles.
-3. Clone http://github.com/iiab/maps, https://github.com/iiab/maptools, and https://github.com/georgejhunt/extracts into /opt/iiab/. Checkout the iiab branch in the extracts repo "git checkout -b iiab".
+3. Clone http://github.com/iiab/maps, https://github.com/iiab/maptools, and https://github.com/georgejhunt/extracts into /opt/iiab/.  Checkout the iiab branch in the extracts repo "git checkout -b iiab".
 4. A bounding box can be selected by navigating to https://www.openstreetmap.org/export. No actually, the csv at https://boundingbox.klokantech.com/cmight be more useful (change the "Drag & Drop" drop-down from "MARC" to "CSV RAW") because you can cut and paste the values without human intervention.
 5. Install the nodejs packages via https://www.npmjs.com/package/@mapbox/tilelive and https://www.npmjs.com/package/node-mbtiles.
    * cd /opt/iiab/extracts
