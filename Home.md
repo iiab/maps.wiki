@@ -3,7 +3,7 @@
 (For a General description see https://openmaptiles.org/docs/generate/create-custom-extract/)
 
 1. Start with Ubuntu 20.04.1+, 400+ GB of SSD space, and 8+ GB of RAM.
-2. Find a recent OSM vector rendition of the planet.  For example, there's a 83.4GB version from 2020-11-19 in https://archive.org/download/osm-vector-mbtiles, that can takes several days to download (Step 6. below).
+2. Find a recent OSM vector rendition of the planet, in the correct .mbtiles format.  For example, there's a 83.4GB version from 2020-11-19 in https://archive.org/download/osm-vector-mbtiles, that can takes several days to download (Step 6. below).
 3. Clone http://github.com/iiab/maps, https://github.com/iiab/maptools, and https://github.com/georgejhunt/extracts into /opt/iiab/.  Check out the extracts repo's iiab branch:
     ```
     sudo su -    # Run everything as root
@@ -21,7 +21,7 @@
    # Line below should no longer be nec, as /opt/iiab/extracts/packages.json (with above "npm install") should take care of this!?
    # npm i -g @mapbox/tilelive @mapbox/mbtiles
    ```
-6. Download the vector tiles for the whole planet (e.g. 2020-10-planet-14.mbtiles) typically keeping everything in `/opt/iiab/extracts/data` while working through all steps below.  This will be the source for the regional extracts you are going to generate.
+6. Download the (giant) aforementioned OSM vector tiles file, for the whole planet: (this will be the source data, for every .mbtiles region you extract)
    ```
    cd /opt/iiab/extracts/data
    wget https://archive.org/download/osm-vector-mbtiles/2020-10-planet-14.mbtiles 
