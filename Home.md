@@ -8,7 +8,7 @@ https://archive.org/download/osm-vector-mbtiles.
 5. Install the nodejs packages via https://www.npmjs.com/package/@mapbox/tilelive and https://www.npmjs.com/package/node-mbtiles.
    * cd /opt/iiab/extracts
    * npm install
-6. Download the vector tiles for the whole planet. These will be the source for the regional abstracts you are going to generate.
+6. Download the vector tiles for the whole planet, typically keeping everything in /opt/iiab/extracts/data.  This will be the source for the regional extracts you are going to generate.
 7. Download the current map-catalog.json: http://d.iiab.io/content/OSM/vector-tiles/map-catalog.json i.e. unleashkids.org:/var/www/d.iiab.io/content/OSM/vector-tiles/map-catalog.json.
 8. Edit the map-catalog.json to reflect the new regions, added or modified, to reflect the new scheme.
 9. Create a new comma separated value spec file that is used by the create-extract utility. Run "[mkcsv.py](https://github.com/iiab/maptools/blob/main/mkcsv.py) > /opt/iiab/extracts/data/iiab.csv", which in turn becomes input for [create-extracts.sh](https://github.com/georgejhunt/extracts/blob/master/create-extracts.sh), which in turn runs [create_extracts.py](https://github.com/georgejhunt/extracts/blob/master/create_extracts.py) which repeatedly calls tilelive-copy to create the individual regional subset files.
