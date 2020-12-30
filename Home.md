@@ -1,5 +1,7 @@
 ## Recipe for Generating Map Regions
-( For a General description see https://openmaptiles.org/docs/generate/create-custom-extract/)
+
+(For a General description see https://openmaptiles.org/docs/generate/create-custom-extract/)
+
 1. Start with a Ubuntu 20.04 vbox instance that has at least 400GB on the virtual hard drive.
 2. Try to find a more recent vector rendition of the planet.  I just noticed that there is a new updated 2020-10 version of the planet at 
 https://archive.org/download/osm-vector-mbtiles.
