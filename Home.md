@@ -48,12 +48,12 @@
     ```
     ../create-extracts.sh
     ```
-12. Finally, to prepare for final publishing, these can safely be executed to inspect their respective outputs:
+12. _For regions that are more complex than a simple "rectangle" (e.g. "Spanish-Speaking Regions") multiple .mbtiles files can be combined into a single file rather easily, with simple database techniques (but we have yet to write this up!)_
+13. Finally, to help you clean up and prepare to publish, these can safely be executed to inspect their respective outputs:
     ```
     ../../maptools/make_bboxes.py
     ../../maptools/check_catalog.py
     ```
     * [make_bboxes.py](https://github.com/iiab/maptools/blob/main/make_bboxes.py) generates a GeoJSON file enumerating all regions' bounding boxes or perimeters, so that IIAB can display these during install and/or post-install, during everyday usage.
     * [check_catalog.py](https://github.com/iiab/maptools/blob/main/check_catalog.py) now updates the values of some fields, and can be modified to make any changes to the map-catalog.json that may be desired.  In other words, `check_catalog.py` helps auto-generate some of the ~20 fields needed by each region in map-catalog.json, so this can be publicly published (see the explanations to the right of the ~20 metadata fields at https://github.com/iiab/maps/wiki/Map-Catalog-Format-and-Definitions !)
-13. _For regions that are more complex than a simple "rectangle" (e.g. "Spanish-Speaking Regions") multiple .mbtiles files can be combined into a single file rather easily, with simple database techniques (but we have yet to write this up!)_
 14. Publish/Upload all the resulting files (each .mbtiles, the overall map-catalog.json, and any others?!)
