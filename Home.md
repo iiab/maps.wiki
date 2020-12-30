@@ -3,10 +3,7 @@
 (For a General description see https://openmaptiles.org/docs/generate/create-custom-extract/)
 
 1. Start with Ubuntu 20.04.1+ and 400+ GB of SSD space **(how much RAM is recommended?)**
-2. Find a recent OSM vector rendition of the planet.  For example, there's a 83.4GB version from 2020-11-19 in https://archive.org/download/osm-vector-mbtiles, that can takes several days to download, e.g.
-    ```
-    wget https://archive.org/download/osm-vector-mbtiles/2020-10-planet-14.mbtiles
-    ```
+2. Find a recent OSM vector rendition of the planet.  For example, there's a 83.4GB version from 2020-11-19 in https://archive.org/download/osm-vector-mbtiles, that can takes several days to download.
 3. Clone http://github.com/iiab/maps, https://github.com/iiab/maptools, and https://github.com/georgejhunt/extracts into /opt/iiab/.  Check out the extracts repo's iiab branch:
     ```
     sudo su -    # Run everything as root
@@ -25,6 +22,10 @@
    npm install
    ```
 6. Download the vector tiles for the whole planet (e.g. 2020-10-planet-14.mbtiles) typically keeping everything in `/opt/iiab/extracts/data` while working through all steps below.  This will be the source for the regional extracts you are going to generate.
+   ```
+   cd /opt/iiab/extracts/data
+   wget https://archive.org/download/osm-vector-mbtiles/2020-10-planet-14.mbtiles 
+   ```
 7. Download the current map-catalog.json: http://d.iiab.io/content/OSM/vector-tiles/map-catalog.json <!--i.e. unleashkids.org:/var/www/d.iiab.io/content/OSM/vector-tiles/map-catalog.json.-->
 8. Edit your interim/local copy of map-catalog.json to reflect the new region(s), added or modified, that you will be extracting.
 9. Create a new comma separated value spec file that is used by the create-extract utility, by running "[mkcsv.py](https://github.com/iiab/maptools/blob/main/mkcsv.py) > /opt/iiab/extracts/data/iiab.csv", which in turn becomes input for [create-extracts.sh](https://github.com/georgejhunt/extracts/blob/master/create-extracts.sh), which in turn runs [create_extracts.py](https://github.com/georgejhunt/extracts/blob/master/create_extracts.py), which repeatedly calls tilelive-copy to create the individual regional subset files.
