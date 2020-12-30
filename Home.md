@@ -24,8 +24,8 @@
     ```
     cd /opt/iiab/extracts/data
     wget http://d.iiab.io/content/OSM/vector-tiles/map-catalog.json 
-    ../../maptools/mkcsv.py  (writes csv for inspection to screen)
-    ../../maptools/mkcsv.py > iiab.csv  (creates input file for ./create-extract.sh to use)
+    ../../maptools/mkcsv.py  # writes csv for inspection to screen
+    ../../maptools/mkcsv.py > iiab.csv  # creates input file for ./create-extract.sh to use
     ```
     The ../../maptools/make_bboxes.py, and ../../check_catalog.py can safely be executed to inspect their respective outputs. The check_catalog.py now updates the values of some fields, and can be modified to make any changes to the map-catalog.json that may be desired.
 13. The create-extracts.sh and create_extracts.py programs will need to be modified to specify inputs and outputs.
