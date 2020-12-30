@@ -13,7 +13,7 @@
     git clone https://github.com/iiab/maptools
     git clone https://github.com/georgejhunt/extracts -b iiab    # Or, follow up with "git checkout -b iiab"
     ```
-4. A bounding box can be selected by navigating to https://www.openstreetmap.org/export.  But Far Easier: use https://boundingbox.klokantech.com to generate the 4 latitude/longitude numbers you need (in a CSV, separated by commas) by changing the "Drag & Drop" drop-down from "MARC" to "CSV RAW" (then you can cut & paste those 4 values directly!)
+4. A bounding box can be selected by navigating to https://www.openstreetmap.org/export.  But Far Easier: use https://boundingbox.klokantech.com to generate the 4 latitude/longitude numbers you need (in a CSV, separated by commas) by changing the "Drag & Drop" drop-down from "MARC" to "CSV RAW" (then you can cut & paste those 4 values directly, in Step 8. below).
 5. Install the Node.js packages (https://www.npmjs.com/package/@mapbox/tilelive and https://www.npmjs.com/package/node-mbtiles) as follows:
    ```
    cd /opt/iiab/extracts
