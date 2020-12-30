@@ -18,8 +18,9 @@
    ```
    cd /opt/iiab/extracts
    npm install
-   npm i -g @mapbox/tilelive
-   npm i -g @mapbox/node-mbtiles
+   # The next 2 lines should no longer be nec, as /opt/iiab/extracts/packages.json should now take care of this!
+   # npm i -g @mapbox/tilelive
+   # npm i -g @mapbox/node-mbtiles
    ```
 6. Download the vector tiles for the whole planet (e.g. 2020-10-planet-14.mbtiles) typically keeping everything in `/opt/iiab/extracts/data` while working through all steps below.  This will be the source for the regional extracts you are going to generate.
    ```
