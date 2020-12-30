@@ -34,7 +34,7 @@
     ```
     nano map-catalog.json
     ```
-9. Create a new CSV (comma-separated values) spec file:
+9. Create a new CSV (comma-separated values) spec file: (use map-catalog.json as input)
     ```
     ../../maptools/mkcsv.py  # writes CSV to screen, for inspection
     ../../maptools/mkcsv.py > iiab.csv  # creates input file for ../create-extract.sh
