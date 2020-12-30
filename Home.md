@@ -9,6 +9,6 @@ https://archive.org/download/osm-vector-mbtiles/regions.
 1. Download the vector tiles for the whole planet. These will be the source for the regional abstracts you are going to generate.
 1. Download the current map-catalog.json from ukids -- i.e. unleashkids.org:/var/www/d.iiab.io/content/OSM/vector-tiles/map-catalog.json.
 1. Edit the map-catalog to reflect the new regions, added or modified, to reflect the the new scheme.
-1. Create a new comma separated value spec file that is used by the create-extract utility. The python program in maptools mkcsv.py writes to /opt/iiab/extracts/extracts.csv, which in turn becomes imput for create-extracts.sh, which in turn runs create_extracts.py which repeatedly calls tilelive-copy to create the individual regional subset files.
+1. Create a new comma separated value spec file that is used by the create-extract utility. The python program in maptools mkcsv.py writes to /opt/iiab/extracts/data/iiab.csv, which in turn becomes input for create-extracts.sh, which in turn runs create_extracts.py which repeatedly calls tilelive-copy to create the individual regional subset files. The chain is: determine bounding box -> map-catlog.json -> iiab.csv -> create-extracts.sh -> create_extracts.py -> tilelive-copy -> desired regional extract.
 
 
