@@ -7,8 +7,15 @@
     ```
     wget https://archive.org/download/osm-vector-mbtiles/2020-10-planet-14.mbtiles
     ```
-3. Clone http://github.com/iiab/maps, https://github.com/iiab/maptools, and https://github.com/georgejhunt/extracts into /opt/iiab/.  Check out the iiab branch in the extracts repo "git checkout -b iiab".
-4. A bounding box can be selected by navigating to https://www.openstreetmap.org/export. No actually, the csv at https://boundingbox.klokantech.com/cmight be more useful (change the "Drag & Drop" drop-down from "MARC" to "CSV RAW") because you can cut and paste the values without human intervention.
+3. Clone http://github.com/iiab/maps, https://github.com/iiab/maptools, and https://github.com/georgejhunt/extracts into /opt/iiab/.  Check out the extracts repo's iiab branch:
+    ```
+    mkdir /opt/iiab
+    cd /opt/iiab
+    git clone https://github.com/iiab/maps
+    git clone https://github.com/iiab/maptools
+    git clone https://github.com/georgejhunt/extracts -b iiab    # Or, follow up with "git checkout -b iiab"
+    ```
+4. A bounding box can be selected by navigating to https://www.openstreetmap.org/export.  Far Easier: use https://boundingbox.klokantech.com to generate the 4 latitude/longitude numbers you need (in a CSV, separated by commas) by changing the "Drag & Drop" drop-down from "MARC" to "CSV RAW" (then you can cut & paste those 4 values directly!)
 5. Install the nodejs packages via https://www.npmjs.com/package/@mapbox/tilelive and https://www.npmjs.com/package/node-mbtiles.  Then run:
    * cd /opt/iiab/extracts
    * npm install
