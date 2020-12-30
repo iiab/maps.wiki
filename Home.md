@@ -26,7 +26,7 @@
    cd /opt/iiab/extracts/data
    wget https://archive.org/download/osm-vector-mbtiles/2020-10-planet-14.mbtiles 
    ```
-7. Download IIAB's current map-catalog.json: <from unleashkids.org:/var/www/d.iiab.io/content/OSM/vector-tiles/map-catalog.json -->
+7. Download IIAB's current map-catalog.json: <!-- from unleashkids.org:/var/www/d.iiab.io/content/OSM/vector-tiles/map-catalog.json -->
    ```
    wget http://d.iiab.io/content/OSM/vector-tiles/map-catalog.json
    ```
