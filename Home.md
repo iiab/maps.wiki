@@ -9,6 +9,7 @@
     ```
 3. Clone http://github.com/iiab/maps, https://github.com/iiab/maptools, and https://github.com/georgejhunt/extracts into /opt/iiab/.  Check out the extracts repo's iiab branch:
     ```
+    sudo su -    # Run everything as root
     mkdir /opt/iiab
     cd /opt/iiab
     git clone https://github.com/iiab/maps
