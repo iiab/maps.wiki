@@ -18,12 +18,12 @@ https://archive.org/download/osm-vector-mbtiles.
     * All programs direct their output to stdout, as you can see with mkcsv.py above, to keep you involved in naming your own output files.  **(QUESTION: does the next program down-the-line / down-the-chain sometimes need its input filename specified?)**
 10. The overall chain is: determine bounding box -> map-catalog.json -> iiab.csv -> create-extracts.sh -> create_extracts.py (invokes tilelive-copy, this is the slowest step w/ Node.js etc, can take overnight!) -> desired regional extract .mbtiles file(s).    
 11. George has a program that helps auto-generate some of the ~20 fields needed in map-catalog.json so that can be publicly published etc (future work, alongside the explanations at https://github.com/iiab/maps/wiki/Map-Catalog-Format-and-Definitions !)
-12. The programs in the maptools repo, mostly take input from the current directory, and write to stdout (the screen). Typical use:
-```
-cd /opt/iiab/extracts/data
-wget http://d.iiab.io/content/OSM/vector-tiles/map-catalog.json 
-../../maptools/mkcsv.py  (writes csv for inspection to screen)
-../../maptools/mkcsv.py > iiab.csv  (creates input file for ./create-extract.sh to use)
-```
-The ../../maptools/make_bboxes.py, and ../../check_catalog.py can safely be executed to inspect their respective outputs. The check_catalog.py now updates the values of some fields, and can be modified to make any changes to the map-catalog.json that may be desired.
-1. The create-extracts.sh and create_extracts.py programs will need to be modified to specify inputs and outputs.
+12. The programs in the maptools repo, mostly take input from the current directory, and write to stdout (the screen).  Typical use:
+    ```
+    cd /opt/iiab/extracts/data
+    wget http://d.iiab.io/content/OSM/vector-tiles/map-catalog.json 
+    ../../maptools/mkcsv.py  (writes csv for inspection to screen)
+    ../../maptools/mkcsv.py > iiab.csv  (creates input file for ./create-extract.sh to use)
+    ```
+    The ../../maptools/make_bboxes.py, and ../../check_catalog.py can safely be executed to inspect their respective outputs. The check_catalog.py now updates the values of some fields, and can be modified to make any changes to the map-catalog.json that may be desired.
+13. The create-extracts.sh and create_extracts.py programs will need to be modified to specify inputs and outputs.
