@@ -45,10 +45,14 @@
     * The overall chain is: determine {W,S,E,N} bounding box -nano-> map-catalog.json -mkcsv.py-> iiab.csv -create-extracts.sh-> desired regional extract .mbtiles file(s) !
     * The programs in the maptools repo (mostly) take input from the current directory, and write to stdout (the screen) as you can see with mkcsv.py above.  This allows quick viewing of sample output, and keeps you involved in naming your own output files.
 11. Modify create-extracts.sh and create_extracts.py to specify input and output filenames (e.g. osm_haiti_z11-z14_2020.mbtiles).  Once everything looks good, launch create-extracts.sh which could take overnight:
-   ```
-   ../create-extracts.sh
-   ```
-12. Finally, to prepare for final publishing, `../../maptools/make_bboxes.py` and `../../check_catalog.py` can safely be executed to inspect their respective outputs.
+    ```
+    ../create-extracts.sh
+    ```
+12. Finally, to prepare for final publishing, these can safely be executed to inspect their respective outputs:
+    ```
+    ../../maptools/make_bboxes.py
+    ../../check_catalog.py
+    ```
     * [make_bboxes.py](https://github.com/iiab/maptools/blob/main/make_bboxes.py) generates a GeoJSON file enumerating all regions' bounding boxes or perimeters, so that IIAB can display these during install and/or post-install, during everyday usage.
     * [check_catalog.py](https://github.com/iiab/maptools/blob/main/check_catalog.py) now updates the values of some fields, and can be modified to make any changes to the map-catalog.json that may be desired.  On other words, `check_catalog.py` helps auto-generate some of the ~20 fields needed in map-catalog.json, so this can be publicly published (see the explanations to the right of the ~20 metadata fields at https://github.com/iiab/maps/wiki/Map-Catalog-Format-and-Definitions !)
-14. Publish/Upload all the resulting files (each .mbtiles, the overalle map-catalog.json, and any others?!)
+14. Publish/Upload all the resulting files (each .mbtiles, the overall map-catalog.json, and any others?!)
