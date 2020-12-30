@@ -51,7 +51,7 @@
 12. Finally, to prepare for final publishing, these can safely be executed to inspect their respective outputs:
     ```
     ../../maptools/make_bboxes.py
-    ../../check_catalog.py
+    ../../maptools/check_catalog.py
     ```
     * [make_bboxes.py](https://github.com/iiab/maptools/blob/main/make_bboxes.py) generates a GeoJSON file enumerating all regions' bounding boxes or perimeters, so that IIAB can display these during install and/or post-install, during everyday usage.
     * [check_catalog.py](https://github.com/iiab/maptools/blob/main/check_catalog.py) now updates the values of some fields, and can be modified to make any changes to the map-catalog.json that may be desired.  On other words, `check_catalog.py` helps auto-generate some of the ~20 fields needed in map-catalog.json, so this can be publicly published (see the explanations to the right of the ~20 metadata fields at https://github.com/iiab/maps/wiki/Map-Catalog-Format-and-Definitions !)
