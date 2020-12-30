@@ -37,7 +37,7 @@
 9. Create a new CSV (comma-separated values) spec file:
     ```
     ../../maptools/mkcsv.py  # writes CSV to screen, for inspection
-    ../../maptools/mkcsv.py > iiab.csv  # creates input file for ./create-extract.sh to use
+    ../../maptools/mkcsv.py > iiab.csv  # creates input file for ../create-extract.sh
     ```
     * This will be the input for [create-extracts.sh](https://github.com/georgejhunt/extracts/blob/iiab/create-extracts.sh), which in turn runs [create_extracts.py](https://github.com/georgejhunt/extracts/blob/iiab/create_extracts.py), which repeatedly calls tilelive-copy to create the individual regional subset files.  (This will be the slowest step, as Node.js etc can take overnight!)
     * The format of iiab.csv can be understood by looking at legacy file [extracts.csv](https://github.com/georgejhunt/extracts/blob/master/extracts.csv) &mdash; of course we generally don't put anything in the "country" and "city" fields when generating larger extracts.
