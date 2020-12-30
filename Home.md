@@ -3,7 +3,7 @@
 (For a General description see https://openmaptiles.org/docs/generate/create-custom-extract/)
 
 1. Start with Ubuntu 20.04.1+ and 400+ GB of SSD space **(how much RAM is recommended?)**
-2. Find a recent OSM vector rendition of the planet.  For example, there's a new 83.4GB version from 2020-11-19 in https://archive.org/download/osm-vector-mbtiles, that can takes several days to download, e.g.
+2. Find a recent OSM vector rendition of the planet.  For example, there's a 83.4GB version from 2020-11-19 in https://archive.org/download/osm-vector-mbtiles, that can takes several days to download, e.g.
     ```
     wget https://archive.org/download/osm-vector-mbtiles/2020-10-planet-14.mbtiles
     ```
