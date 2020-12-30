@@ -4,7 +4,7 @@
 
 1. Start with Ubuntu 20.04.1+, 400+ GB of SSD space, and 8+ GB of RAM.
 2. Find a recent OSM vector rendition of the planet, in the correct .mbtiles format.  For example, there's a 83.4GB version from 2020-11-19 in https://archive.org/download/osm-vector-mbtiles, that can takes several days to download (Step 6. below).
-3. Clone http://github.com/iiab/maps, https://github.com/iiab/maptools, and https://github.com/georgejhunt/extracts into /opt/iiab/.  Check out the extracts repo's iiab branch:
+3. Clone http://github.com/iiab/maps, https://github.com/iiab/maptools, and https://github.com/georgejhunt/extracts into /opt/iiab/, as follows: (noting the extracts repo MUST use the 'iiab' branch!)
     ```
     sudo su -    # Run everything as root
     mkdir /opt/iiab
