@@ -40,7 +40,7 @@
     ../../maptools/mkcsv.py > iiab.csv    # Creates input file for ../create-extracts.sh
     ```
     * iiab.csv will be the input for create-extracts.sh (Step 11. below).
-    * The format of iiab.csv can be understood by looking at legacy file [extracts.csv](https://github.com/georgejhunt/extracts/blob/iiab/extracts.csv) &mdash; of course we generally don't put anything in the "country" and "city" fields when generating larger extracts.
+    * The format of iiab.csv can be understood by looking at legacy file [extracts.csv](https://github.com/georgejhunt/extracts/blob/iiab/extracts.csv) &mdash; of course we generally don't put anything in the "country" and "city" fields when generating continent-like extracts.
 10. REVIEW:
     * The overall tool chain / data flowchart is: determine {W,S,E,N} bounding box -nano-> map-catalog.json -mkcsv.py-> iiab.csv -create-extracts.sh-> desired regional extract .mbtiles file(s) !
     * The programs in the maptools repo (mostly) take input from the current directory, and write to stdout (the screen) as you can see with mkcsv.py above.  This allows quick viewing of sample output, and keeps you involved in naming your own output files.
