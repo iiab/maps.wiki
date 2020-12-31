@@ -30,7 +30,7 @@
    ```
    wget http://d.iiab.io/content/OSM/vector-tiles/map-catalog.json
    ```
-8. Edit your interim/local copy of map-catalog.json to reflect the new region(s), adding or modifying any 20-line section[s] as necessary (that you will be extracting).  For now, only these 5 if the 20 lines matter: the region's name (should start with "osm-" or "sat-") and its 4 metadata fields indicating the bounding box's lat/long numbers (W,S,E,N).
+8. Edit your interim/local copy of map-catalog.json to reflect the new region(s), adding or modifying any 20-line section[s] as necessary (that you will be extracting).  For now, only 1 + 4 = 5 of the 20 lines matter: the region's name (should start with "osm-" or "sat-") and its 4 metadata fields indicating the bounding box's lat/long numbers (W,S,E,N).
     ```
     nano map-catalog.json
     ```
