@@ -46,7 +46,7 @@
     * The programs in the maptools repo (mostly) take input from the current directory, and write to stdout (the screen) as you can see with mkcsv.py above.  This allows quick viewing of sample output, and keeps you involved in naming your own output files.
 11. In a moment you will run [create-extracts.sh](https://github.com/georgejhunt/extracts/blob/iiab/create-extracts.sh), which in turn runs [create_extracts.py](https://github.com/georgejhunt/extracts/blob/iiab/create_extracts.py), which repeatedly calls tilelive-copy to create the individual regional subset files.  (This will be the slowest step, as Node.js etc can take overnight!)
 
-    But first: modify `/opt/iiab/extracts/create-extracts.sh` and `/opt/iiab/extracts/create_extracts.py` to specify input and output filenames (e.g. osm_haiti_z11-z14_2020.mbtiles).  Once everything looks good, run it all: (which could take overnight!)
+    But first: modify `/opt/iiab/extracts/create-extracts.sh` and `/opt/iiab/extracts/create_extracts.py` to specify input and output filenames (just as an example, osm_haiti_z11-z14_2020.mbtiles ?)  Once everything looks good, run it all: (which could take overnight!)
     ```
     ../create-extracts.sh
     ```
