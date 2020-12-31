@@ -1,6 +1,6 @@
 ## Recipe for Generating Map Regions
 
-(For a General description see https://openmaptiles.org/docs/generate/create-custom-extract/ and the original work at https://github.com/openmaptiles/extracts that much of this is derived from.)
+(For a General description see https://openmaptiles.org/docs/generate/create-custom-extract/ -- earlier/underlying work at https://github.com/openmaptiles/extracts and https://openmaptiles.org/osm2vectortiles/)
 
 1. Start with Ubuntu 20.04.1+, 400+ GB of SSD space, and 8+ GB of RAM.
 2. Find a recent OSM vector rendition of the planet, in the correct .mbtiles format.  For example, there's a 83.4GB version from 2020-11-19 in https://archive.org/download/osm-vector-mbtiles, that can takes several days to download (Step 6. below).
