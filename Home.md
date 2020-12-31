@@ -1,6 +1,6 @@
 ## Generate Map Regions
 ### Summary
-Extract any geographical area within the entire world map and generate a custom beautiful map region to be served by iiab.
+Extract any geographical area within the entire world map and generate a custom beautiful map region to be later served by IIAB.
 
 (For a General description see https://openmaptiles.org/docs/generate/create-custom-extract/)
 
