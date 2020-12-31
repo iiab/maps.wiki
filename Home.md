@@ -36,7 +36,7 @@
     ```
 9. Create a new CSV (comma-separated values) spec file: (use map-catalog.json as input)
     ```
-    ../../maptools/mkcsv.py    # Writes CSV to screen, for inspection
+    ../../maptools/mkcsv.py    # Writes CSV to screen, for a quick look
     ../../maptools/mkcsv.py > iiab.csv    # Creates input file for ../create-extracts.sh
     ```
     * iiab.csv will be the input for create-extracts.sh (Step 11. below).
