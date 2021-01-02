@@ -50,7 +50,7 @@
     ```
     ../create-extracts.sh
     ```
-12. _For regions that are more complex than a simple "rectangle" (e.g. "Spanish-Speaking Regions") multiple .mbtiles files can be combined into a single file rather easily, with simple database techniques (but we have yet to write this up!)_
+12. _OPTIONALLY:_ for regions that are more complex than a simple "rectangle" (e.g. "Spanish-Speaking Regions") multiple .mbtiles files can be combined into a single such file, using this bash script: [merge_regions](https://github.com/iiab/maptools/blob/main/merge_regions)
 13. Finally, to help you clean up and prepare to publish, these can safely be executed to inspect their respective outputs:
     ```
     ../../maptools/make_bboxes.py
